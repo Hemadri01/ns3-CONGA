@@ -1,0 +1,6 @@
+[0/2] Re-checking globbed directories...
+[1/3] Building CXX object src/internet/CMakeFiles/internet.dir/model/global-routing.cc.o
+[2/3] Linking CXX shared library /media/hsd/Storage/ns-3.48/build/lib/libns3.48-internet-debug.so
+[3/3] Linking CXX shared library /media/hsd/Storage/ns-3.48/build/lib/libns3.48-internet-test-debug.so
+Finished executing the following commands:
+/usr/bin/cmake --build /media/hsd/Storage/ns-3.48/cmake-cache -j 11 --target internet-test

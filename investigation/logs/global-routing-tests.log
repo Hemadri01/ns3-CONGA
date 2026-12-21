@@ -1,0 +1,43 @@
+global-route-manager-impl: exit=0
+PASS global-route-manager-impl 0.336 s
+  PASS LinkRoutesTestCase 0.063 s
+  PASS LanRoutesTestCase 0.020 s
+  PASS RandomEcmpTestCase 0.048 s
+
+global-routing: exit=0
+PASS global-routing 3.203 s
+  PASS Global routing on point-to-point link 1.680 s
+  PASS Global routing on broadcast link 0.013 s
+  PASS Global routing across two hops (point-to-point links) 0.031 s
+  PASS Global routing across two hops (broadcast links) 0.021 s
+  PASS Global routing across bridging topology (bug 2102) 0.032 s
+  PASS Global routing across two bridges 0.008 s
+  PASS Ipv4 Dynamic global routing example 0.260 s
+  PASS Ipv6 Dynamic global routing example 0.353 s
+  PASS Slash 32 global routing example 0.057 s
+  PASS ECMP Route Calculation TestCase 0.063 s
+  PASS Test API calls to GlobalRoutingProtocol 0.020 s
+  PASS Test API calls to GlobalRoutingProtocol 0.079 s
+
+ipv4-list-routing: exit=0
+PASS ipv4-list-routing 0.016 s
+  PASS Check positive priorities 0.000 s
+  PASS Check negative priorities 0.000 s
+
+ipv4-static-routing: exit=0
+PASS ipv4-static-routing 0.150 s
+  PASS Slash 32 static routing example 0.142 s
+
+ipv6-list-routing: exit=0
+PASS ipv6-list-routing 0.016 s
+  PASS Check positive priorities 0.000 s
+  PASS Check negative priorities 0.000 s
+
+lte-ipv6-routing-test: exit=0
+PASS lte-ipv6-routing-test 78.042 s
+  PASS Test IPv6 Routing at LTE 78.032 s
+
+conga-routing: exit=0
+PASS conga-routing 0.008 s
+  PASS CongaRouting test case (does nothing) 0.000 s
+

@@ -1,0 +1,5 @@
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object src/rtt-routing/CMakeFiles/rtt-routing-test.dir/test/ipv4-rtt-routing-test-suite.cc.o
+[2/2] Linking CXX shared library /media/hsd/Storage/ns-3.48/build/lib/libns3.48-rtt-routing-test-debug.so
+Finished executing the following commands:
+/usr/bin/cmake --build /media/hsd/Storage/ns-3.48/cmake-cache -j 11 --target rtt-routing-test

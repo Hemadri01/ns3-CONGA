@@ -1,0 +1,61 @@
+[0/2] Re-checking globbed directories...
+[1/307] Building CXX object src/applications/examples/CMakeFiles/three-gpp-http-example.dir/three-gpp-http-example.cc.o
+[2/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/applications/examples/ns3.48-three-gpp-http-example-debug
+[3/307] Building CXX object src/aodv/examples/CMakeFiles/aodv-example.dir/aodv-example.cc.o
+[4/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/aodv/examples/ns3.48-aodv-example-debug
+[5/307] Building CXX object src/applications/examples/CMakeFiles/tgax-video-example.dir/tgax-video-example.cc.o
+[6/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/applications/examples/ns3.48-tgax-video-example-debug
+[7/307] Building CXX object src/applications/examples/CMakeFiles/tgax-voip-example.dir/tgax-voip-example.cc.o
+[8/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/applications/examples/ns3.48-tgax-voip-example-debug
+[9/307] Building CXX object src/applications/examples/CMakeFiles/tgax-virtual-desktop-example.dir/tgax-virtual-desktop-example.cc.o
+[10/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/applications/examples/ns3.48-tgax-virtual-desktop-example-debug
+[11/307] Building CXX object src/applications/examples/CMakeFiles/rta-tig-mobile-gaming-example.dir/rta-tig-mobile-gaming-example.cc.o
+[12/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/applications/examples/ns3.48-rta-tig-mobile-gaming-example-debug
+[13/307] Building CXX object src/bridge/examples/CMakeFiles/csma-bridge.dir/csma-bridge.cc.o
+[14/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/bridge/examples/ns3.48-csma-bridge-debug
+[15/307] Building CXX object src/bridge/examples/CMakeFiles/csma-bridge-one-hop.dir/csma-bridge-one-hop.cc.o
+[16/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/bridge/examples/ns3.48-csma-bridge-one-hop-debug
+[17/307] Building CXX object src/csma/examples/CMakeFiles/csma-one-subnet.dir/csma-one-subnet.cc.o
+[18/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/csma/examples/ns3.48-csma-one-subnet-debug
+[19/307] Building CXX object src/csma/examples/CMakeFiles/csma-broadcast.dir/csma-broadcast.cc.o
+[20/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/csma/examples/ns3.48-csma-broadcast-debug
+[21/307] Building CXX object src/csma/examples/CMakeFiles/csma-multicast.dir/csma-multicast.cc.o
+[22/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/csma/examples/ns3.48-csma-multicast-debug
+[23/307] Building CXX object src/csma/examples/CMakeFiles/csma-raw-ip-socket.dir/csma-raw-ip-socket.cc.o
+[24/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/csma/examples/ns3.48-csma-raw-ip-socket-debug
+[25/307] Building CXX object src/csma/examples/CMakeFiles/csma-ping.dir/csma-ping.cc.o
+[26/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/csma/examples/ns3.48-csma-ping-debug
+[27/307] Building CXX object src/csma-layout/examples/CMakeFiles/csma-star.dir/csma-star.cc.o
+[28/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/csma-layout/examples/ns3.48-csma-star-debug
+[29/307] Building CXX object src/dsdv/examples/CMakeFiles/dsdv-manet.dir/dsdv-manet.cc.o
+[30/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/dsdv/examples/ns3.48-dsdv-manet-debug
+[31/307] Building CXX object src/dsr/examples/CMakeFiles/dsr-example.dir/dsr-example.cc.o
+[32/307] Linking CXX executable /media/hsd/Storage/ns-3.48/build/src/dsr/examples/ns3.48-dsr-example-debug
+ninja: build stopped: interrupted by user.
+Traceback (most recent call last):
+  File "/media/hsd/Storage/ns-3.48/./ns3", line 2232, in <module>
+    main()
+  File "/media/hsd/Storage/ns-3.48/./ns3", line 2195, in main
+    build_step(
+  File "/media/hsd/Storage/ns-3.48/./ns3", line 1390, in build_step
+    cmake_build(
+  File "/media/hsd/Storage/ns-3.48/./ns3", line 1225, in cmake_build
+    ret = subprocess.run(
+          ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1201, in communicate
+    self.wait()
+  File "/usr/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2053, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2011, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Finished executing the following commands:
+/usr/bin/cmake --build /media/hsd/Storage/ns-3.48/cmake-cache -j 2

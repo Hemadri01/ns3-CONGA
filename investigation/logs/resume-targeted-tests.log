@@ -1,0 +1,28 @@
+tcp-tx-buffer: exit=0
+PASS tcp-tx-buffer 0.011 s
+  PASS Process a cumulative ACK carried by FIN before closing 0.003 s
+  PASS TcpTxBuffer Test 0.003 s
+
+tcp-fast-retr-test: exit=0
+PASS tcp-fast-retr-test 0.110 s
+  PASS Fast Retransmit testing 0.061 s
+  PASS Fast Retransmit testing 0.043 s
+
+tcp-pacing-test: exit=0
+PASS tcp-pacing-test 0.202 s
+  PASS Pacing case 1: Slow start only, no initial pacing 0.038 s
+  PASS Pacing case 2: Slow start only, initial pacing 0.025 s
+  PASS Pacing case 3: Slow start, followed by transition to Congestion avoidance, no initial pacing 0.037 s
+  PASS Pacing case 4: Slow start only, no initial pacing, delayed ACKs 0.022 s
+  PASS Pacing case 5: Slow start only, initial pacing, delayed ACKs 0.024 s
+  PASS Pacing case 6: Slow start, followed by transition to Congestion avoidance, no initial pacing, delayed ACKs 0.034 s
+
+tcp-close: exit=0
+PASS tcp-close 0.050 s
+  PASS Testing connection closing with retransmissions 0.032 s
+  PASS Testing connection closing with retransmissions 0.010 s
+
+rtt-routing: exit=0
+PASS rtt-routing 0.003 s
+  PASS RTT routing test case 0.000 s
+

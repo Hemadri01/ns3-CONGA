@@ -1,0 +1,3 @@
+FAIL tcp-tx-buffer 0.005 s
+  FAIL Process a cumulative ACK carried by FIN before closing 0.003 s
+      test="head (actual) == SequenceNumber32(1401) (limit)" actual="1" limit="1401" in="/media/hsd/Storage/ns-3.48/src/internet/test/tcp-tx-buffer-test.cc:515" FIN ACK updated the high ACK mark but did not drain the buffer

@@ -1,0 +1,4 @@
+FAIL rtt-routing 0.002 s
+  FAIL RTT routing test case 0.000 s
+      test="decoded.GetTxTime() (actual) == Seconds(3) (limit)" actual="-1.29497e+09ns" limit="+3e+09ns" in="/media/hsd/Storage/ns-3.48/src/rtt-routing/test/ipv4-rtt-routing-test-suite.cc:48" Transmit timestamp overflowed
+      test="decoded.GetDestTime() (actual) == Seconds(3) + MicroSeconds(100) (limit)" actual="-1.29487e+09ns" limit="+3.0001e+09ns" in="/media/hsd/Storage/ns-3.48/src/rtt-routing/test/ipv4-rtt-routing-test-suite.cc:49" Destination timestamp overflowed

@@ -1,0 +1,3 @@
+FAIL tcp-pacing-test 0.115 s
+  FAIL Pacing case 1: Slow start only, no initial pacing 0.105 s
+      test="std::abs((actualInterval - m_nextPacketInterval).GetSeconds()) (actual) < errorMargin.GetSeconds() (limit)" actual="1.09815" limit="1e-08" in="/media/hsd/Storage/ns-3.48/src/internet/test/tcp-pacing-test.cc:312" Packet delivery in slow start didn't match pacing rate

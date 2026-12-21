@@ -1,0 +1,3 @@
+2/2 flows complete
+Requested: 5000001 bytes; delivered: 5000001 bytes; missing: 0
+All identities, requested sizes, byte bounds, and completion flags match the trace.

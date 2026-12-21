@@ -1,0 +1,9 @@
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object scratch/CMakeFiles/scratch_Conga_ECMP.dir/Conga_ECMP.cc.o
+[2/2] Linking CXX executable /media/hsd/Storage/ns-3.48/build/scratch/ns3.48-Conga_ECMP-debug
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object scratch/CMakeFiles/scratch_rtt_1.dir/rtt_1.cc.o
+[2/2] Linking CXX executable /media/hsd/Storage/ns-3.48/build/scratch/ns3.48-rtt_1-debug
+Finished executing the following commands:
+/usr/bin/cmake --build /media/hsd/Storage/ns-3.48/cmake-cache -j 2 --target scratch_Conga_ECMP
+/usr/bin/cmake --build /media/hsd/Storage/ns-3.48/cmake-cache -j 2 --target scratch_rtt_1

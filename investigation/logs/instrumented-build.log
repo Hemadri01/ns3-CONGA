@@ -1,0 +1,18 @@
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object src/internet/CMakeFiles/internet-test.dir/test/tcp-tx-buffer-test.cc.o
+[2/2] Linking CXX shared library /media/hsd/Storage/ns-3.48/build/lib/libns3.48-internet-test-debug.so
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
+[0/2] Re-checking globbed directories...
+[1/4] Building CXX object src/conga-routing/CMakeFiles/conga-routing.dir/model/ipv4-conga-routing.cc.o
+[2/4] Linking CXX shared library /media/hsd/Storage/ns-3.48/build/lib/libns3.48-conga-routing-debug.so
+[3/4] Building CXX object scratch/CMakeFiles/scratch_Conga_ECMP.dir/Conga_ECMP.cc.o
+[4/4] Linking CXX executable /media/hsd/Storage/ns-3.48/build/scratch/ns3.48-Conga_ECMP-debug
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object scratch/CMakeFiles/scratch_rtt_1.dir/rtt_1.cc.o
+[2/2] Linking CXX executable /media/hsd/Storage/ns-3.48/build/scratch/ns3.48-rtt_1-debug
+Finished executing the following commands:
+/usr/bin/cmake --build /media/hsd/Storage/ns-3.48/cmake-cache -j 11 --target internet-test
+/usr/bin/cmake --build /media/hsd/Storage/ns-3.48/cmake-cache -j 11 --target rtt-routing-test
+/usr/bin/cmake --build /media/hsd/Storage/ns-3.48/cmake-cache -j 11 --target scratch_Conga_ECMP
+/usr/bin/cmake --build /media/hsd/Storage/ns-3.48/cmake-cache -j 11 --target scratch_rtt_1

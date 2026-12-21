@@ -1,0 +1,4 @@
+FAIL tcp-fast-retr-test 0.167 s
+  FAIL Fast Retransmit testing 0.157 s
+      test="h.GetAckNumber() (actual) == m_rcvNextExpAck (limit)" actual="50001" limit="50002" in="/media/hsd/Storage/ns-3.48/src/internet/test/tcp-fast-retr-test.cc:244" ACKing something not considered
+      test="true (actual) == false (limit)" actual="1" limit="0" in="/media/hsd/Storage/ns-3.48/src/internet/test/tcp-fast-retr-test.cc:369" RTO isn't expected here

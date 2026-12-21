@@ -1,0 +1,56 @@
+# ns-3 build output
+/build/
+/cmake-cache/
+/.lock-ns3_linux_build
+
+# Keep this only while contrib contains no modules required by this repository.
+/contrib/
+
+# Generated workload and run CSVs
+*.csv
+
+# Small diagnostic inputs and traces worth keeping
+!investigation/payload-check.csv
+!investigation/deadline-check.csv
+!investigation/minimize/reproducer-185.csv
+!investigation/minimize/reproducer-185-queue.csv
+!investigation/minimize/reproducer-185-app.csv
+!investigation/minimize/single-742.csv
+!investigation/minimize/two.csv
+
+# Large raw reproducer logs; keep the focused flow-739 trace instead
+/investigation/minimize/reproducer-185-packets.log
+/investigation/minimize/reproducer-185.log
+
+# Notebook and Python caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+/.virtual_documents/
+/.vscode/
+/rtt-aware-routing/
+
+# Local agent metadata and credentials
+/.agents/
+/.codex/
+/.aws/
+/AGENTS.md
+/CLAUDE.md
+
+# Generated PDF; conga-sigcomm14.pdf is intentionally not ignored
+/output.pdf
+/investigation/conga-paper/
+
+# Older README drafts and internal notes
+/README_PORT_AND_EVALUATION_DRAFT.md
+/README_SHOWCASE_TECHNICAL.md
+/test1.md
+/investigation/CHECKPOINT.md
+/investigation/ns3-forum-delayed-syn-draft.md
+/investigation/showcase-ent-results/README.before.md
+
+# Generated figure indexes and copied showcase READMEs
+/8_hosts_v9(prob1)/readme_figures/**/INDEX.md
+/investigation/rtt_notebook_export/**/INDEX.md
+/rtt-aware-routing/**/README.md
+/rtt-aware-routing/**/INDEX.md

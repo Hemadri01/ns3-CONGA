@@ -1,0 +1,355 @@
+Config parameters
+Install Internet stacks
+Install channels and assign addresses
+Configuring servers
+Created Nodes
+RUNMODE CONGA selected
+Configuring servers
+Leaf - 0 is connected to Server - 0 with address 10.1.1.1 <-> 10.1.1.2 with port 1 <-> 1
+Leaf - 0 is connected to Server - 1 with address 10.1.1.3 <-> 10.1.1.4 with port 2 <-> 1
+Leaf - 0 is connected to Server - 2 with address 10.1.1.5 <-> 10.1.1.6 with port 3 <-> 1
+Leaf - 0 is connected to Server - 3 with address 10.1.1.7 <-> 10.1.1.8 with port 4 <-> 1
+Leaf - 1 is connected to Server - 0 with address 10.1.2.1 <-> 10.1.2.2 with port 1 <-> 1
+Leaf - 1 is connected to Server - 1 with address 10.1.2.3 <-> 10.1.2.4 with port 2 <-> 1
+Leaf - 1 is connected to Server - 2 with address 10.1.2.5 <-> 10.1.2.6 with port 3 <-> 1
+Leaf - 1 is connected to Server - 3 with address 10.1.2.7 <-> 10.1.2.8 with port 4 <-> 1
+Configuring switches
+Leaf - 0 is connected to Spine - 0 with address 10.1.3.1 <-> 10.1.3.2 with port 5 <-> 1 with data rate 50000000
+Reducing Link Capacity of Conga Leaf: 0 with port: 5
+Reducing Link Capacity of Conga Spine: 0 with port: 1
+Leaf - 0 is connected to Spine - 1 with address 10.1.4.1 <-> 10.1.4.2 with port 6 <-> 1 with data rate 100000000
+Leaf - 1 is connected to Spine - 0 with address 10.1.5.1 <-> 10.1.5.2 with port 5 <-> 2 with data rate 100000000
+Leaf - 1 is connected to Spine - 1 with address 10.1.6.1 <-> 10.1.6.2 with port 6 <-> 2 with data rate 100000000
+Over-subscription ratio: 2
+Create applications
+Install applications:
+Install applications:
+Total flow: 6000
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+Configuring switches
+CONGA Switches configured
+CONGA Asym
+CONGA Switches configured
+Opened File
+Closed File
+9.28018
+Installing applications
+Install Complete
+Installing applications
+Install Complete
+Total flow: 6000
+Actual average flow size: 27067.2
+Enabling flow monitor
+
+===== SPINE =====
+SPINE Node Index: 0
+   Interface 1 IP: 10.1.3.2
+   Interface 2 IP: 10.1.5.2
+SPINE Node Index: 1
+   Interface 1 IP: 10.1.4.2
+   Interface 2 IP: 10.1.6.2
+
+===== LEAF =====
+LEAF Node Index: 0
+   Interface 1 IP: 10.1.1.1
+   Interface 2 IP: 10.1.1.3
+   Interface 3 IP: 10.1.1.5
+   Interface 4 IP: 10.1.1.7
+   Interface 5 IP: 10.1.3.1
+   Interface 6 IP: 10.1.4.1
+LEAF Node Index: 1
+   Interface 1 IP: 10.1.2.1
+   Interface 2 IP: 10.1.2.3
+   Interface 3 IP: 10.1.2.5
+   Interface 4 IP: 10.1.2.7
+   Interface 5 IP: 10.1.5.1
+   Interface 6 IP: 10.1.6.1
+
+===== SERVER =====
+SERVER Node Index: 0
+   Interface 1 IP: 10.1.1.2
+SERVER Node Index: 1
+   Interface 1 IP: 10.1.1.4
+SERVER Node Index: 2
+   Interface 1 IP: 10.1.1.6
+SERVER Node Index: 3
+   Interface 1 IP: 10.1.1.8
+SERVER Node Index: 4
+   Interface 1 IP: 10.1.2.2
+SERVER Node Index: 5
+   Interface 1 IP: 10.1.2.4
+SERVER Node Index: 6
+   Interface 1 IP: 10.1.2.6
+SERVER Node Index: 7
+   Interface 1 IP: 10.1.2.8
+Start simulation
+Simulator Time
+Time: 0.05s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 14
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.1s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 24
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 32
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.15s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 10
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.2s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.25s
+Node 0 Device 1 QueuePackets: 11
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 8
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 6
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.3s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 1
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.35s
+Node 0 Device 1 QueuePackets: 3
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.4s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 1
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 75
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.45s
+Node 0 Device 1 QueuePackets: 1
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 47
+Node 7 Device 1 QueuePackets: 0
+Time: 0.5s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 7
+Node 7 Device 1 QueuePackets: 0
+Time: 0.55s
+Node 0 Device 1 QueuePackets: 10
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 21
+Node 3 Device 1 QueuePackets: 11
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 6
+Node 7 Device 1 QueuePackets: 0
+Time: 0.6s
+Node 0 Device 1 QueuePackets: 5
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 51
+Node 7 Device 1 QueuePackets: 0
+Time: 0.65s
+Node 0 Device 1 QueuePackets: 3
+Node 1 Device 1 QueuePackets: 7
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.7s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 2
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.75s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 9
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.8s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 7
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.85s
+Node 0 Device 1 QueuePackets: 1
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 60
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 2
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 5
+Time: 0.9s
+Node 0 Device 1 QueuePackets: 2
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 8
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 20
+Node 7 Device 1 QueuePackets: 0
+Time: 0.95s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 3
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1s
+Node 0 Device 1 QueuePackets: 2
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 1
+Node 3 Device 1 QueuePackets: 10
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 24
+Node 7 Device 1 QueuePackets: 0
+Time: 1.05s
+Node 0 Device 1 QueuePackets: 1
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 3
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 2
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1.1s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1.15s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 25
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 2
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1.2s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1.25s
+Node 0 Device 1 QueuePackets: 1
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 51
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 92
+Time: 1.3s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 14
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 32
+Node 6 Device 1 QueuePackets: 4
+Node 7 Device 1 QueuePackets: 0
+Time: 1.35s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 41
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1.4s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 22
+Node 7 Device 1 QueuePackets: 0
+Time: 1.45s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 23
+Node 3 Device 1 QueuePackets: 6
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Command 'build/scratch/ns3.48-Conga_ECMP-debug --runMode=Conga --serverCount=4 --spineCount=2 --leafCount=2 --spineLeafCapacity=0.1 --leafServerCapacity=0.1 --asymCapacity2=true --inputFile=8_hosts_v9(prob1)/private_enterprise_load_7.csv --outputFile=/tmp/conga-before.csv' died with <Signals.SIGSEGV: 11>.

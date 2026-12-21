@@ -1,0 +1,382 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Config parameters
+Install Internet stacks
+Install channels and assign addresses
+Configuring servers
+Created Nodes
+RUNMODE CONGA selected
+Configuring servers
+Leaf - 0 is connected to Server - 0 with address 10.1.1.1 <-> 10.1.1.2 with port 1 <-> 1
+Leaf - 0 is connected to Server - 1 with address 10.1.1.3 <-> 10.1.1.4 with port 2 <-> 1
+Leaf - 0 is connected to Server - 2 with address 10.1.1.5 <-> 10.1.1.6 with port 3 <-> 1
+Leaf - 0 is connected to Server - 3 with address 10.1.1.7 <-> 10.1.1.8 with port 4 <-> 1
+Leaf - 1 is connected to Server - 0 with address 10.1.2.1 <-> 10.1.2.2 with port 1 <-> 1
+Leaf - 1 is connected to Server - 1 with address 10.1.2.3 <-> 10.1.2.4 with port 2 <-> 1
+Leaf - 1 is connected to Server - 2 with address 10.1.2.5 <-> 10.1.2.6 with port 3 <-> 1
+Leaf - 1 is connected to Server - 3 with address 10.1.2.7 <-> 10.1.2.8 with port 4 <-> 1
+Configuring switches
+Leaf - 0 is connected to Spine - 0 with address 10.1.3.1 <-> 10.1.3.2 with port 5 <-> 1 with data rate 50000000
+Reducing Link Capacity of Conga Leaf: 0 with port: 5
+Reducing Link Capacity of Conga Spine: 0 with port: 1
+Leaf - 0 is connected to Spine - 1 with address 10.1.4.1 <-> 10.1.4.2 with port 6 <-> 1 with data rate 100000000
+Leaf - 1 is connected to Spine - 0 with address 10.1.5.1 <-> 10.1.5.2 with port 5 <-> 2 with data rate 100000000
+Leaf - 1 is connected to Spine - 1 with address 10.1.6.1 <-> 10.1.6.2 with port 6 <-> 2 with data rate 100000000
+Over-subscription ratio: 2
+Create applications
+Install applications:
+Install applications:
+Total flow: 6000
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+CONGA Routing Table created
+Configuring switches
+CONGA Switches configured
+CONGA Asym
+CONGA Switches configured
+Opened File
+Closed File
+9.28018
+Installing applications
+Install Complete
+Installing applications
+Install Complete
+Total flow: 6000
+Actual average flow size: 27067.2
+Enabling flow monitor
+
+===== SPINE =====
+SPINE Node Index: 0
+   Interface 1 IP: 10.1.3.2
+   Interface 2 IP: 10.1.5.2
+SPINE Node Index: 1
+   Interface 1 IP: 10.1.4.2
+   Interface 2 IP: 10.1.6.2
+
+===== LEAF =====
+LEAF Node Index: 0
+   Interface 1 IP: 10.1.1.1
+   Interface 2 IP: 10.1.1.3
+   Interface 3 IP: 10.1.1.5
+   Interface 4 IP: 10.1.1.7
+   Interface 5 IP: 10.1.3.1
+   Interface 6 IP: 10.1.4.1
+LEAF Node Index: 1
+   Interface 1 IP: 10.1.2.1
+   Interface 2 IP: 10.1.2.3
+   Interface 3 IP: 10.1.2.5
+   Interface 4 IP: 10.1.2.7
+   Interface 5 IP: 10.1.5.1
+   Interface 6 IP: 10.1.6.1
+
+===== SERVER =====
+SERVER Node Index: 0
+   Interface 1 IP: 10.1.1.2
+SERVER Node Index: 1
+   Interface 1 IP: 10.1.1.4
+SERVER Node Index: 2
+   Interface 1 IP: 10.1.1.6
+SERVER Node Index: 3
+   Interface 1 IP: 10.1.1.8
+SERVER Node Index: 4
+   Interface 1 IP: 10.1.2.2
+SERVER Node Index: 5
+   Interface 1 IP: 10.1.2.4
+SERVER Node Index: 6
+   Interface 1 IP: 10.1.2.6
+SERVER Node Index: 7
+   Interface 1 IP: 10.1.2.8
+Start simulation
+Simulator Time
+Time: 0.05s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 14
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.1s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 24
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 32
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.15s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 10
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.2s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.25s
+Node 0 Device 1 QueuePackets: 11
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 8
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 6
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.3s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 1
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.35s
+Node 0 Device 1 QueuePackets: 3
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.4s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 1
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 75
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.45s
+Node 0 Device 1 QueuePackets: 1
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 47
+Node 7 Device 1 QueuePackets: 0
+Time: 0.5s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 7
+Node 7 Device 1 QueuePackets: 0
+Time: 0.55s
+Node 0 Device 1 QueuePackets: 10
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 21
+Node 3 Device 1 QueuePackets: 11
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 6
+Node 7 Device 1 QueuePackets: 0
+Time: 0.6s
+Node 0 Device 1 QueuePackets: 5
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 51
+Node 7 Device 1 QueuePackets: 0
+Time: 0.65s
+Node 0 Device 1 QueuePackets: 3
+Node 1 Device 1 QueuePackets: 7
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.7s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 2
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.75s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 9
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.8s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 7
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 0.85s
+Node 0 Device 1 QueuePackets: 1
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 60
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 2
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 5
+Time: 0.9s
+Node 0 Device 1 QueuePackets: 2
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 8
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 20
+Node 7 Device 1 QueuePackets: 0
+Time: 0.95s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 3
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1s
+Node 0 Device 1 QueuePackets: 2
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 1
+Node 3 Device 1 QueuePackets: 10
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 24
+Node 7 Device 1 QueuePackets: 0
+Time: 1.05s
+Node 0 Device 1 QueuePackets: 1
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 3
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 2
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1.1s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1.15s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 25
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 2
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1.2s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1.25s
+Node 0 Device 1 QueuePackets: 1
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 51
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 92
+Time: 1.3s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 14
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 32
+Node 6 Device 1 QueuePackets: 4
+Node 7 Device 1 QueuePackets: 0
+Time: 1.35s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 41
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+Time: 1.4s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 0
+Node 3 Device 1 QueuePackets: 0
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 22
+Node 7 Device 1 QueuePackets: 0
+Time: 1.45s
+Node 0 Device 1 QueuePackets: 0
+Node 1 Device 1 QueuePackets: 0
+Node 2 Device 1 QueuePackets: 23
+Node 3 Device 1 QueuePackets: 6
+Node 4 Device 1 QueuePackets: 0
+Node 5 Device 1 QueuePackets: 0
+Node 6 Device 1 QueuePackets: 0
+Node 7 Device 1 QueuePackets: 0
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff4a28804 in ns3::TcpTxBuffer::Update (this=0x55555f2c5d90, list=std::__cxx11::list = {...}, sackedCb=...) at /media/hsd/Storage/ns-3.48/src/internet/model/tcp-tx-buffer.cc:857
+857	    NS_ASSERT((*(m_sentList.begin()))->m_sacked == false);
+#0  0x00007ffff4a28804 in ns3::TcpTxBuffer::Update (this=0x55555f2c5d90, list=std::__cxx11::list = {...}, sackedCb=...) at /media/hsd/Storage/ns-3.48/src/internet/model/tcp-tx-buffer.cc:857
+#1  0x00007ffff49acc34 in ns3::TcpSocketBase::ProcessOptionSack (this=0x55555f2c89d0, option=...) at /media/hsd/Storage/ns-3.48/src/internet/model/tcp-socket-base.cc:4527
+#2  0x00007ffff49775bd in ns3::TcpSocketBase::ReadOptions (this=0x55555f2c89d0, tcpHeader=..., bytesSacked=0x7fffffff992c) at /media/hsd/Storage/ns-3.48/src/internet/model/tcp-socket-base.cc:1675
+#3  0x00007ffff497bb89 in ns3::TcpSocketBase::ReceivedAck (this=0x55555f2c89d0, packet=..., tcpHeader=...) at /media/hsd/Storage/ns-3.48/src/internet/model/tcp-socket-base.cc:1910
+#4  0x00007ffff4987ca4 in ns3::TcpSocketBase::ProcessWait (this=0x55555f2c89d0, packet=..., tcpHeader=...) at /media/hsd/Storage/ns-3.48/src/internet/model/tcp-socket-base.cc:2602
+#5  0x00007ffff4974eb6 in ns3::TcpSocketBase::DoForwardUp (this=0x55555f2c89d0, packet=..., fromAddress=..., toAddress=...) at /media/hsd/Storage/ns-3.48/src/internet/model/tcp-socket-base.cc:1537
+#6  0x00007ffff4970bc3 in ns3::TcpSocketBase::ForwardUp (this=0x55555f2c89d0, packet=..., header=..., port=11622, incomingInterface=...) at /media/hsd/Storage/ns-3.48/src/internet/model/tcp-socket-base.cc:1280
+#7  0x00007ffff49f050a in std::__invoke_impl<void, void (ns3::TcpSocketBase::*&)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> > (__f=@0x55555f2ca870: (void (ns3::TcpSocketBase::*)(ns3::TcpSocketBase * const, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>)) 0x7ffff496fe22 <ns3::TcpSocketBase::ForwardUp(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>)>, __t=...) at /usr/include/c++/13/bits/invoke.h:74
+#8  0x00007ffff49e82ed in std::__invoke_r<void, void (ns3::TcpSocketBase::*&)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> > (__fn=@0x55555f2ca870: (void (ns3::TcpSocketBase::*)(ns3::TcpSocketBase * const, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>)) 0x7ffff496fe22 <ns3::TcpSocketBase::ForwardUp(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>)>) at /usr/include/c++/13/bits/invoke.h:111
+#9  0x00007ffff49ddbdb in std::_Function_handler<void(ns3::Ptr<ns3::TcpSocketBase>, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>)>::_M_invoke (__functor=..., __args#0=..., __args#1=..., __args#2=..., __args#3=@0x7fffffffa1ac: 11622, __args#4=...) at /usr/include/c++/13/bits/std_function.h:290
+#10 0x00007ffff49fe6cf in std::function<void(ns3::Ptr<ns3::TcpSocketBase>, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>)>::operator() (this=0x55555f2ca870, __args#0=..., __args#1=..., __args#2=..., __args#3=11622, __args#4=...) at /usr/include/c++/13/bits/std_function.h:591
+#11 0x00007ffff49fbdb1 in ns3::Callback<void, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> >::Callback<void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>, 0>(void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>)::{lambda((auto:1&&)...)#1}::operator()<ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> >(ns3::Ptr<ns3::Packet>&&, ns3::Ipv4Header&&, unsigned short&&, ns3::Ptr<ns3::Ipv4Interface>&&) const (__closure=0x55555f2ca870) at /media/hsd/Storage/ns-3.48/src/core/model/callback.h:503
+#12 0x00007ffff49f7a05 in std::__invoke_impl<void, ns3::Callback<void, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> >::Callback<void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>, 0>(void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>)::{lambda((auto:1&&)...)#1}&, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> >(std::__invoke_other, ns3::Callback<void, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> >::Callback<void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>, 0>(void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>)::{lambda((auto:1&&)...)#1}&, ns3::Ptr<ns3::Packet>&&, ns3::Ipv4Header&&, unsigned short&&, ns3::Ptr<ns3::Ipv4Interface>&&) (__f=...) at /usr/include/c++/13/bits/invoke.h:61
+#13 0x00007ffff49f09f6 in std::__invoke_r<void, ns3::Callback<void, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> >::Callback<void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>, 0>(void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>)::{lambda((auto:1&&)...)#1}&, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> >(ns3::Callback<void, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> >::Callback<void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>, 0>(void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>)::{lambda((auto:1&&)...)#1}&, ns3::Ptr<ns3::Packet>&&, ns3::Ipv4Header&&, unsigned short&&, ns3::Ptr<ns3::Ipv4Interface>&&) (__fn=...) at /usr/include/c++/13/bits/invoke.h:111
+#14 0x00007ffff49e8568 in std::_Function_handler<void (ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Callback<void, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> >::Callback<void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>, 0>(void (ns3::TcpSocketBase::*)(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>), ns3::Ptr<ns3::TcpSocketBase>)::{lambda((auto:1&&)...)#1}>::_M_invoke(std::_Any_data const&, ns3::Ptr<ns3::Packet>&&, ns3::Ipv4Header&&, unsigned short&&, ns3::Ptr<ns3::Ipv4Interface>&&) (__functor=..., __args#0=..., __args#1=..., __args#2=@0x7fffffffa3e4: 11622, __args#3=...) at /usr/include/c++/13/bits/std_function.h:290
+#15 0x00007ffff46bbafa in std::function<void(ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface>)>::operator() (this=0x55555f2ca800, __args#0=..., __args#1=..., __args#2=11622, __args#3=...) at /usr/include/c++/13/bits/std_function.h:591
+#16 0x00007ffff46bb95f in ns3::CallbackImpl<void, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> >::operator() (this=0x55555f2ca7f0, uargs#0=..., uargs#1=..., uargs#2=11622, uargs#3=...) at /media/hsd/Storage/ns-3.48/src/core/model/callback.h:266
+#17 0x00007ffff46bb754 in ns3::Callback<void, ns3::Ptr<ns3::Packet>, ns3::Ipv4Header, unsigned short, ns3::Ptr<ns3::Ipv4Interface> >::operator() (this=0x55555ea44998, uargs#0=..., uargs#1=..., uargs#2=11622, uargs#3=...) at /media/hsd/Storage/ns-3.48/src/core/model/callback.h:580
+#0  0x00007ffff4a28804 in ns3::TcpTxBuffer::Update (this=0x55555f2c5d90, list=std::__cxx11::list = {...}, sackedCb=...) at /media/hsd/Storage/ns-3.48/src/internet/model/tcp-tx-buffer.cc:857
+857	    NS_ASSERT((*(m_sentList.begin()))->m_sacked == false);
+__FUNCTION__ = "Update"
+bytesSacked = 0

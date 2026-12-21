@@ -1,0 +1,729 @@
+--- a/scratch/Conga_ECMP.cc
++++ b/scratch/Conga_ECMP.cc
+@@ -1,3 +1,4 @@
++#include "trace-delivery.h"
+ #include "ns3/core-module.h"
+ #include "ns3/network-module.h"
+ #include "ns3/internet-module.h"
+@@ -427,7 +428,9 @@
+ 
+             ApplicationContainer sinkApp = sink.Install(destServer);
+             sinkApp.Start(Seconds(START_TIME));
+-            sinkApp.Stop(Seconds(END_TIME - 0.5));
++            // Keep the receiver alive while the sender drains its TCP buffer.
++            sinkApp.Stop(Seconds(END_TIME));
++            trace_delivery::Track(flow, port, sinkApp.Get(0));
+ 
+             flowCount++;
+             totalFlowSize += flow.size;
+@@ -539,6 +542,7 @@
+     // The simulation starting and ending time
+     double START_TIME = 0.0;
+     double END_TIME = 50;
++    double drainTime = -1;
+ 
+     //double FLOW_LAUNCH_END_TIME = 0.1;
+ 
+@@ -618,6 +622,7 @@
+     bool enableFastReConnection = false;
+ 
+     CommandLine cmd;
++    cmd.AddValue("drainTime", "Seconds after the last flow start; -1 keeps the legacy deadline", drainTime);
+     cmd.AddValue ("inputFile", "Input file path", inputfile);
+     cmd.AddValue ("outputFile", "Output file path", outputfile);
+     cmd.AddValue ("powerof2", "Enable Power of 2 for Conga", powerof2);
+@@ -1563,12 +1568,12 @@
+ 
+     for (const auto& flow : flows)
+     {
+-        time = flow.start;
++        time = std::max(time, flow.start);
+     }
+ 
+     // END_TIME = time + 200;
+ 
+-    END_TIME = 2 * time ;
++    END_TIME = drainTime >= 0 ? time + drainTime : 2 * time;
+ 
+     std::cout << END_TIME << "\n";
+ 
+@@ -1822,6 +1827,7 @@
+     NS_LOG_INFO ("Start simulation");
+     Simulator::Stop (Seconds (END_TIME));
+     Simulator::Run ();
++    trace_delivery::Write(outputfile + ".flows.csv");
+ 
+     // New
+     std::map<uint32_t, uint32_t> flowCountPerHost;
+--- a/conga_asym_8_hosts_v9.sh
++++ b/conga_asym_8_hosts_v9.sh
+@@ -1,4 +1,9 @@
+ #!/bin/bash
++set -euo pipefail
++script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
++cd "$script_dir"
++# Set DRAIN_TIME to seconds after the last trace arrival; -1 keeps the legacy deadline.
++drain_time="${DRAIN_TIME:--1}"
+ 
+ # ------------------ CONFIG ------------------
+ 
+@@ -27,8 +32,8 @@
+ 
+ # ------------------ PATHS ------------------
+ 
+-input_dir="/home/hsd/workspace/trafpy/examples/comparison_generator/8_hosts_v9(prob1)"
+-output_dir="/media/hsd/Storage/ns-3.48/conga_asym_8_hosts_v9(prob1)"
++input_dir="${script_dir}/8_hosts_v9(prob1)"
++output_dir="${script_dir}/conga_asym_8_hosts_v9(prob1)"
+ 
+ # Create output directory if not exists
+ mkdir -p "$output_dir"
+@@ -67,6 +72,7 @@
+                 --spineLeafCapacity=${spineLeafCapacity} \
+                 --leafServerCapacity=${leafServerCapacity} \
+                 --asymCapacity2=true \
++                --drainTime=${drain_time} \
+                 --inputFile=${input_file} \
+                 --outputFile=${output_file}"
+ 
+--- a/conga_sym_8_hosts_v9.sh
++++ b/conga_sym_8_hosts_v9.sh
+@@ -1,4 +1,9 @@
+ #!/bin/bash
++set -euo pipefail
++script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
++cd "$script_dir"
++# Set DRAIN_TIME to seconds after the last trace arrival; -1 keeps the legacy deadline.
++drain_time="${DRAIN_TIME:--1}"
+ 
+ # ------------------ CONFIG ------------------
+ 
+@@ -27,8 +32,8 @@
+ 
+ # ------------------ PATHS ------------------
+ 
+-input_dir="/home/hsd/workspace/trafpy/examples/comparison_generator/8_hosts_v9(prob1)"
+-output_dir="/media/hsd/Storage/ns-3.48/conga_sym_8_hosts_v9(prob1)"
++input_dir="${script_dir}/8_hosts_v9(prob1)"
++output_dir="${script_dir}/conga_sym_8_hosts_v9(prob1)"
+ 
+ # Create output directory if not exists
+ mkdir -p "$output_dir"
+@@ -65,6 +70,7 @@
+                 --leafCount=${leafCount} \
+                 --spineLeafCapacity=${spineLeafCapacity} \
+                 --leafServerCapacity=${leafServerCapacity} \
++                --drainTime=${drain_time} \
+                 --inputFile=${input_file} \
+                 --outputFile=${output_file}"
+ 
+--- a/src/internet/model/global-routing.cc
++++ b/src/internet/model/global-routing.cc
+@@ -56,7 +56,7 @@
+                 .AddAttribute ("FlowEcmpRouting",
+                                "Set to true if flows are randomly routed among ECMP; set to false for using only one route consistently",
+                                BooleanValue (false),
+-                               MakeBooleanAccessor (&Ipv4GlobalRouting::m_flowEcmpRouting),
++                               MakeBooleanAccessor (&GlobalRouting<T>::m_flowEcmpRouting),
+                                MakeBooleanChecker ())
+                 /* Modification */
+                 .AddAttribute(
+@@ -214,8 +214,9 @@
+ 
+ /* Modification */
+ // Flow based ECMP
++template <>
+ uint32_t
+-Ipv4GlobalRouting::GetTupleValue (const Ipv4Header &header, Ptr<const Packet> ipPayload)
++GlobalRouting<Ipv4RoutingProtocol>::GetTupleValue (const Ipv4Header &header, Ptr<const Packet> ipPayload)
+ {
+ 
+   uint32_t perturbation = 12345678;
+@@ -417,8 +418,9 @@
+ }
+ 
+ /* Modification */
++template <>
+ Ptr<Ipv4Route>
+-Ipv4GlobalRouting::LookupGlobal (const Ipv4Header &header, Ptr<const Packet> ipPayload, Ptr<NetDevice> oif)
++GlobalRouting<Ipv4RoutingProtocol>::LookupGlobal (const Ipv4Header &header, Ptr<const Packet> ipPayload, Ptr<NetDevice> oif)
+  {
+    NS_LOG_FUNCTION_NOARGS ();
+   NS_ABORT_MSG_IF (m_randomEcmpRouting && m_flowEcmpRouting, "Ecmp mode selection");
+@@ -795,7 +797,15 @@
+     NS_LOG_LOGIC("Unicast destination- looking up");
+     /* Modification */
+     // Ptr<Ipv4Route> rtentry = LookupGlobal (header.GetDestination (), oif);
+-    Ptr<Ipv4Route> rtentry = LookupGlobal (header, p, oif);
++    Ptr<IpRoute> rtentry;
++    if constexpr (IsIpv4)
++    {
++        rtentry = LookupGlobal(header, p, oif);
++    }
++    else
++    {
++        rtentry = LookupGlobal(header.GetDestination(), oif);
++    }
+     /* Modification */
+     if (rtentry)
+     {
+@@ -860,7 +870,15 @@
+     NS_LOG_LOGIC("Unicast destination- looking up global route");
+     /* Modification */
+     // Ptr<Ipv4Route> rtentry = LookupGlobal (header.GetDestination ());
+-    Ptr<Ipv4Route> rtentry = LookupGlobal (header, p);
++    Ptr<IpRoute> rtentry;
++    if constexpr (IsIpv4)
++    {
++        rtentry = LookupGlobal(header, p);
++    }
++    else
++    {
++        rtentry = LookupGlobal(header.GetDestination());
++    }
+     /* Modification */
+     if (rtentry)
+     {
+--- a/src/conga-routing/model/ipv4-conga-routing.cc
++++ b/src/conga-routing/model/ipv4-conga-routing.cc
+@@ -86,9 +86,17 @@
+     BidirectionalFlowKey key =
+         MakeFlowKey(srcIp, srcPort, dstIp, dstPort, protocol);
+ 
+-    return ns3::Hash32(
+-        reinterpret_cast<const char*>(&key),
+-        sizeof(key));
++    // Serialize the fields explicitly: padding in the C++ struct is not part
++    // of the flow key and can differ between packets of the same connection.
++    uint8_t bytes[13];
++    Ipv4Address(key.ip1).Serialize(bytes);
++    Ipv4Address(key.ip2).Serialize(bytes + 4);
++    bytes[8] = key.port1 >> 8;
++    bytes[9] = key.port1 & 0xff;
++    bytes[10] = key.port2 >> 8;
++    bytes[11] = key.port2 & 0xff;
++    bytes[12] = key.protocol;
++    return ns3::Hash32(reinterpret_cast<const char*>(bytes), sizeof(bytes));
+ 
+ }
+ 
+@@ -463,11 +471,13 @@
+           localCongestion = Ipv4CongaRouting::QuantizingX (port, localCongestionItr->second);
+         }
+ 
+-        std::map<uint32_t, std::pair<Time, uint32_t> >::iterator remoteCongestionItr =
+-            (congaToLeafItr->second).find (port);
+-        if (remoteCongestionItr != (congaToLeafItr->second).end ())
+-        {
+-          remoteCongestion = (remoteCongestionItr->second).second;
++        if (congaToLeafItr != m_congaToLeafTable.end())
++        {
++          auto remoteCongestionItr = congaToLeafItr->second.find(port);
++          if (remoteCongestionItr != congaToLeafItr->second.end())
++          {
++            remoteCongestion = remoteCongestionItr->second.second;
++          }
+         }
+ 
+         uint32_t congestionDegree = std::max (localCongestion, remoteCongestion);
+@@ -479,7 +489,7 @@
+           portCandidates.clear();
+           portCandidates.push_back(port);
+         }
+-        if (congestionDegree == minPortCongestion)
++        else if (congestionDegree == minPortCongestion)
+         {
+           // Equally good port
+           portCandidates.push_back(port);
+@@ -989,4 +999,3 @@
+ 
+ 
+ }
+-
+--- a/src/rtt-routing/test/ipv4-rtt-routing-test-suite.cc
++++ b/src/rtt-routing/test/ipv4-rtt-routing-test-suite.cc
+@@ -1,6 +1,8 @@
+ /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
+ 
+ #include "ns3/ipv4-rtt-routing.h"
++#include "ns3/ipv4-rtt-tag.h"
++#include "ns3/packet.h"
+ #include "ns3/test.h"
+ 
+ using namespace ns3;
+@@ -34,6 +36,18 @@
+       routing,
+       nullptr,
+       "Routing object creation failed");
++
++  // Exercise serialization across the old signed 32-bit nanosecond boundary.
++  Ipv4RttTag tag;
++  tag.SetTxTime(Seconds(3));
++  tag.SetDestTime(Seconds(3) + MicroSeconds(100));
++  Ptr<Packet> packet = Create<Packet>(1);
++  packet->AddPacketTag(tag);
++  Ipv4RttTag decoded;
++  NS_TEST_ASSERT_MSG_EQ(packet->PeekPacketTag(decoded), true, "RTT tag missing");
++  NS_TEST_ASSERT_MSG_EQ(decoded.GetTxTime(), Seconds(3), "Transmit timestamp overflowed");
++  NS_TEST_ASSERT_MSG_EQ(decoded.GetDestTime(), Seconds(3) + MicroSeconds(100),
++                        "Destination timestamp overflowed");
+ }
+ 
+ class RttRoutingTestSuite : public TestSuite
+@@ -50,4 +64,4 @@
+       TestCase::Duration::QUICK);
+ }
+ 
+-static RttRoutingTestSuite rttRoutingTestSuite;
+\ No newline at end of file
++static RttRoutingTestSuite rttRoutingTestSuite;
+--- a/src/rtt-routing/model/ipv4-rtt-tag.cc
++++ b/src/rtt-routing/model/ipv4-rtt-tag.cc
+@@ -127,8 +127,8 @@
+       sizeof(uint8_t) +   // source leaf
+       sizeof(uint8_t) +   // dest leaf
+       sizeof(uint32_t) +   // tcp seq
+-      sizeof(int32_t)  +   // tx time
+-      sizeof(int32_t);     // dest time
++      sizeof(int64_t)  +   // tx time
++      sizeof(int64_t);     // dest time
+ }
+ 
+ void
+@@ -142,9 +142,9 @@
+ 
+   i.WriteU32 (m_tcpSeq);
+ 
+-  i.WriteU32 ((uint32_t)m_txTimeNs);
++  i.WriteU64 (static_cast<uint64_t>(m_txTimeNs));
+ 
+-  i.WriteU32 ((uint32_t)m_destTimeNs);
++  i.WriteU64 (static_cast<uint64_t>(m_destTimeNs));
+ }
+ 
+ void
+@@ -158,9 +158,9 @@
+ 
+   m_tcpSeq = i.ReadU32 ();
+ 
+-  m_txTimeNs = (int32_t)i.ReadU32 ();
++  m_txTimeNs = static_cast<int64_t>(i.ReadU64 ());
+ 
+-  m_destTimeNs = (int32_t)i.ReadU32 ();
++  m_destTimeNs = static_cast<int64_t>(i.ReadU64 ());
+ }
+ 
+ void
+--- a/src/rtt-routing/model/ipv4-rtt-tag.h
++++ b/src/rtt-routing/model/ipv4-rtt-tag.h
+@@ -56,9 +56,9 @@
+ 
+   uint32_t m_tcpSeq;
+ 
+-  int32_t m_txTimeNs;
++  int64_t m_txTimeNs; ///< Transmit timestamp in nanoseconds.
+ 
+-  int32_t m_destTimeNs;
++  int64_t m_destTimeNs; ///< Destination timestamp in nanoseconds.
+ };
+ 
+ }
+--- a/scratch/rtt_1.cc
++++ b/scratch/rtt_1.cc
+@@ -1,3 +1,4 @@
++#include "trace-delivery.h"
+ #include "ns3/core-module.h"
+ #include "ns3/network-module.h"
+ #include "ns3/internet-module.h"
+@@ -366,7 +367,9 @@
+ 
+             ApplicationContainer sinkApp = sink.Install(destServer);
+             sinkApp.Start(Seconds(START_TIME));
+-            sinkApp.Stop(Seconds(END_TIME - 0.5));
++            // Keep the receiver alive while the sender drains its TCP buffer.
++            sinkApp.Stop(Seconds(END_TIME));
++            trace_delivery::Track(flow, port, sinkApp.Get(0));
+ 
+             flowCount++;
+             totalFlowSize += flow.size;
+@@ -466,6 +469,7 @@
+     // The simulation starting and ending time
+     double START_TIME = 0.0;
+     double END_TIME = 50;
++    double drainTime = -1;
+     //double EXTRA_TIME = 200;
+ 
+     uint32_t linkLatency = 10;
+@@ -485,6 +489,7 @@
+ 
+ 
+     CommandLine cmd;
++    cmd.AddValue("drainTime", "Seconds after the last flow start; -1 keeps the legacy deadline", drainTime);
+     cmd.AddValue ("inputFile", "Input file path", inputfile);
+     cmd.AddValue ("outputFile", "Output file path", outputfile);
+     cmd.AddValue ("setAlpha", "Set the value of alpha for EWMA", setAlpha);
+@@ -784,12 +789,12 @@
+ 
+     for (const auto& flow : flows)
+     {
+-        time = flow.start;
++        time = std::max(time, flow.start);
+     }
+ 
+     //END_TIME = time + EXTRA_TIME;
+ 
+-    END_TIME = 2 * time;
++    END_TIME = drainTime >= 0 ? time + drainTime : 2 * time;
+ 
+     std::cout << END_TIME << "\n";
+ 
+@@ -850,6 +855,7 @@
+     NS_LOG_INFO ("Start simulation");
+     Simulator::Stop (Seconds (END_TIME));
+     Simulator::Run ();
++    trace_delivery::Write(outputfile + ".flows.csv");
+ 
+     // New
+     std::map<uint32_t, uint32_t> flowCountPerHost;
+--- a/rtt_asym_8_hosts_v9.sh
++++ b/rtt_asym_8_hosts_v9.sh
+@@ -1,4 +1,9 @@
+ #!/bin/bash
++set -euo pipefail
++script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
++cd "$script_dir"
++# Set DRAIN_TIME to seconds after the last trace arrival; -1 keeps the legacy deadline.
++drain_time="${DRAIN_TIME:--1}"
+ 
+ # ------------------ CONFIG ------------------
+ 
+@@ -35,8 +40,8 @@
+ 
+ # ------------------ PATHS ------------------
+ 
+-input_dir="/home/hsd/workspace/trafpy/examples/comparison_generator/8_hosts_v9(prob1)"
+-output_dir="/media/hsd/Storage/ns-3.48/rtt_asym_8_hosts_v9(prob1)"
++input_dir="${script_dir}/8_hosts_v9(prob1)"
++output_dir="${script_dir}/rtt_asym_8_hosts_v9(prob1)"
+ 
+ # Create output directory if not exists
+ mkdir -p "$output_dir"
+@@ -131,6 +136,7 @@
+                 --spineLeafCapacity=${spineLeafCapacity} \
+                 --leafServerCapacity=${leafServerCapacity} \
+                 --asym=${asym} \
++                --drainTime=${drain_time} \
+                 --inputFile=${input_file} \
+                 --outputFile=${output_file}"
+ 
+--- a/rtt_sym_8_hosts_v9.sh
++++ b/rtt_sym_8_hosts_v9.sh
+@@ -1,4 +1,9 @@
+ #!/bin/bash
++set -euo pipefail
++script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
++cd "$script_dir"
++# Set DRAIN_TIME to seconds after the last trace arrival; -1 keeps the legacy deadline.
++drain_time="${DRAIN_TIME:--1}"
+ 
+ # ------------------ CONFIG ------------------
+ 
+@@ -30,8 +35,8 @@
+ 
+ # ------------------ PATHS ------------------
+ 
+-input_dir="/home/hsd/workspace/trafpy/examples/comparison_generator/8_hosts_v9(prob1)"
+-output_dir="/media/hsd/Storage/ns-3.48/rtt_sym_8_hosts_v9(prob1)"
++input_dir="${script_dir}/8_hosts_v9(prob1)"
++output_dir="${script_dir}/rtt_sym_8_hosts_v9(prob1)"
+ 
+ # Create output directory if not exists
+ mkdir -p "$output_dir"
+@@ -114,6 +119,7 @@
+                 --leafCount=${leafCount} \
+                 --spineLeafCapacity=${spineLeafCapacity} \
+                 --leafServerCapacity=${leafServerCapacity} \
++                --drainTime=${drain_time} \
+                 --inputFile=${input_file} \
+                 --outputFile=${output_file}"
+ 
+--- a/src/internet/model/tcp-socket-base.cc
++++ b/src/internet/model/tcp-socket-base.cc
+@@ -1619,6 +1619,16 @@
+     }
+     else if (tcpflags == TcpHeader::FIN || tcpflags == (TcpHeader::FIN | TcpHeader::ACK))
+     { // Received FIN or FIN+ACK, bring down this socket nicely
++        // The peer can close its sending direction while our data is still
++        // outstanding. Process its cumulative ACK just as in ProcessWait,
++        // otherwise the high ACK mark and the transmit-buffer head diverge.
++        if ((tcpflags & TcpHeader::ACK) &&
++            tcpHeader.GetAckNumber() > m_txBuffer->HeadSequence() &&
++            tcpHeader.GetAckNumber() <= m_tcb->m_highTxMark)
++        {
++            // PeerClose handles any payload carried with the FIN.
++            ReceivedAck(Create<Packet>(), tcpHeader);
++        }
+         PeerClose(packet, tcpHeader);
+     }
+     else if (tcpflags == 0)
+--- a/src/internet/test/tcp-tx-buffer-test.cc
++++ b/src/internet/test/tcp-tx-buffer-test.cc
+@@ -7,6 +7,10 @@
+ #include "ns3/packet.h"
+ #include "ns3/simulator.h"
+ #include "ns3/tcp-tx-buffer.h"
++#include "ns3/tcp-socket-base.h"
++#include "ns3/tcp-congestion-ops.h"
++#include "ns3/tcp-recovery-ops.h"
++#include "ns3/rtt-estimator.h"
+ #include "ns3/test.h"
+ 
+ #include <limits>
+@@ -39,6 +43,8 @@
+     void TestTransmittedBlock();
+     /** @brief Test the generation of the "next" block */
+     void TestNextSeg();
++    /** @brief A delayed SACK must be harmless after all sent data is acknowledged. */
++    void TestSackAfterDrain();
+     /** @brief Test the logic of merging items in GetTransmittedSegment()
+      * which is triggered by CopyFromSequence()*/
+     void TestMergeItemsWhenGetTransmittedSegment();
+@@ -77,6 +83,7 @@
+      */
+     Simulator::Schedule(Seconds(0), &TcpTxBufferTestCase::TestTransmittedBlock, this);
+     Simulator::Schedule(Seconds(0), &TcpTxBufferTestCase::TestNextSeg, this);
++    Simulator::Schedule(Seconds(0), &TcpTxBufferTestCase::TestSackAfterDrain, this);
+ 
+     /*
+      * Case for transmitted block:
+@@ -91,6 +98,21 @@
+ 
+     Simulator::Run();
+     Simulator::Destroy();
++}
++
++void
++TcpTxBufferTestCase::TestSackAfterDrain()
++{
++    TcpTxBuffer buffer;
++    buffer.SetHeadSequence(SequenceNumber32(1));
++    buffer.Add(Create<Packet>(1400));
++    buffer.CopyFromSequence(1400, SequenceNumber32(1));
++    buffer.DiscardUpTo(SequenceNumber32(1401));
++
++    TcpOptionSack::SackList sack;
++    sack.emplace_back(SequenceNumber32(1), SequenceNumber32(1401));
++    NS_TEST_ASSERT_MSG_EQ(buffer.Update(sack), 0, "Stale SACK acknowledged drained data");
++    NS_TEST_ASSERT_MSG_EQ(buffer.Size(), 0, "Stale SACK changed the empty buffer");
+ }
+ 
+ void
+@@ -420,8 +442,85 @@
+ 
+ /**
+  * @ingroup internet-test
+- *
+- * @brief the TestSuite for the TcpTxBuffer test case
++ * @ingroup tests
++ * @brief Socket fixture for a receiver closing during a bulk transfer.
++ */
++class TcpFinAckBufferSocket : public TcpSocketBase
++{
++  public:
++    /**
++     * Process a FIN that also acknowledges outstanding data.
++     * @return The first unacknowledged byte after processing the FIN.
++     */
++    SequenceNumber32 ReceiveFinAck()
++    {
++        SetCongestionControlAlgorithm(CreateObject<TcpNewReno>());
++        SetRecoveryAlgorithm(CreateObject<TcpClassicRecovery>());
++        m_rtt = CreateObject<RttMeanDeviation>();
++        m_state = ESTABLISHED;
++        m_sackEnabled = false;
++        m_txBuffer->SetSackEnabled(false);
++        m_tcb->m_segmentSize = 1400;
++        m_tcb->m_cWnd = 14000;
++        m_tcb->m_ssThresh = 65535;
++        m_tcb->m_rxBuffer->SetNextRxSequence(SequenceNumber32(1));
++        m_txBuffer->SetHeadSequence(SequenceNumber32(1));
++        m_txBuffer->Add(Create<Packet>(4200));
++        for (uint32_t seq = 1; seq < 4201; seq += 1400)
++        {
++            m_txBuffer->CopyFromSequence(1400, SequenceNumber32(seq));
++        }
++        m_tcb->m_highTxMark = SequenceNumber32(4201);
++        m_tcb->m_nextTxSequence = SequenceNumber32(4201);
++        m_highRxAckMark = SequenceNumber32(1);
++
++        TcpHeader header;
++        header.SetFlags(TcpHeader::FIN | TcpHeader::ACK);
++        header.SetSequenceNumber(SequenceNumber32(1));
++        header.SetAckNumber(SequenceNumber32(1401));
++        header.SetWindowSize(65535);
++        // DoForwardUp updates the window before dispatching to ProcessEstablished.
++        UpdateWindowSize(header);
++        ProcessEstablished(Create<Packet>(), header);
++        return m_txBuffer->HeadSequence();
++    }
++
++  protected:
++    void SendEmptyPacket(uint8_t flags) override
++    {
++    }
++};
++
++/**
++ * @ingroup internet-test
++ * @ingroup tests
++ * @brief A FIN's cumulative ACK must advance the sender buffer.
++ */
++class TcpFinAckBufferTest : public TestCase
++{
++  public:
++    TcpFinAckBufferTest()
++        : TestCase("Process a cumulative ACK carried by FIN before closing")
++    {
++    }
++
++  private:
++    void DoRun() override
++    {
++        auto socket = CreateObject<TcpFinAckBufferSocket>();
++        const auto head = socket->ReceiveFinAck();
++        NS_TEST_ASSERT_MSG_EQ(head,
++                              SequenceNumber32(1401),
++                              "FIN ACK updated the high ACK mark but did not drain the buffer");
++        socket->Dispose();
++        Simulator::Destroy();
++    }
++};
++
++/**
++ * @ingroup internet-test
++ * @ingroup tests
++ * @brief Tests for transmit-buffer accounting and FIN acknowledgments.
+  */
+ class TcpTxBufferTestSuite : public TestSuite
+ {
+@@ -429,6 +528,7 @@
+     TcpTxBufferTestSuite()
+         : TestSuite("tcp-tx-buffer", Type::UNIT)
+     {
++        AddTestCase(new TcpFinAckBufferTest, TestCase::Duration::QUICK);
+         AddTestCase(new TcpTxBufferTestCase, TestCase::Duration::QUICK);
+     }
+ };
+--- a/src/internet/model/tcp-tx-buffer.cc
++++ b/src/internet/model/tcp-tx-buffer.cc
+@@ -773,6 +773,13 @@
+     NS_LOG_FUNCTION(this);
+     NS_LOG_INFO("Updating scoreboard, got " << list.size() << " blocks to analyze");
+ 
++    // A reordered ACK may carry old SACK blocks after a cumulative ACK has
++    // drained the sent list. There is no outstanding data to mark in that case.
++    if (m_sentList.empty())
++    {
++        return 0;
++    }
++
+     uint32_t bytesSacked = 0;
+ 
+     for (auto option_it = list.begin(); option_it != list.end(); ++option_it)
+--- /dev/null
++++ b/scratch/trace-delivery.h
+@@ -0,0 +1,94 @@
++#ifndef TRACE_DELIVERY_H
++#define TRACE_DELIVERY_H
++
++#include "ns3/packet-sink.h"
++#include "ns3/simulator.h"
++
++#include <deque>
++#include <fstream>
++#include <iomanip>
++#include <iostream>
++#include <string>
++
++namespace trace_delivery
++{
++/** Application payload accounting for one input trace row. */
++struct Record
++{
++    int index;                ///< Input row index.
++    std::string id;           ///< Original trace flow identifier.
++    int source;               ///< Source host index.
++    int destination;          ///< Destination host index.
++    uint16_t port;            ///< Destination TCP port.
++    uint64_t expected;        ///< Requested application bytes.
++    double start;             ///< Requested start time in seconds.
++    uint64_t received{0};     ///< Unique bytes delivered by TCP to PacketSink.
++    double completion{-1};    ///< Time of the final payload byte, or -1 if incomplete.
++
++    /**
++     * Count application bytes and record completion.
++     * @param packet Delivered application payload.
++     * @param from Sender address.
++     */
++    void Receive(ns3::Ptr<const ns3::Packet> packet, const ns3::Address& from)
++    {
++        received += packet->GetSize();
++        if (received >= expected && completion < 0)
++        {
++            completion = ns3::Simulator::Now().GetSeconds();
++        }
++    }
++};
++
++inline std::deque<Record> records; ///< Stable storage for receive callback targets.
++
++/**
++ * Attach payload accounting to a flow's sink.
++ * @tparam Flow Input trace row type.
++ * @param flow Input trace row.
++ * @param port Destination TCP port.
++ * @param application Installed PacketSink.
++ */
++template <typename Flow>
++void Track(const Flow& flow, uint16_t port, ns3::Ptr<ns3::Application> application)
++{
++    records.push_back({flow.index, flow.flowid, flow.src, flow.dst, port, flow.size, flow.start});
++    const bool connected = application->TraceConnectWithoutContext(
++        "Rx", ns3::MakeCallback(&Record::Receive, &records.back()));
++    NS_ABORT_MSG_IF(!connected, "Cannot connect PacketSink payload accounting");
++}
++
++/**
++ * Write application-level results separately from FlowMonitor's IP statistics.
++ * @param path Output CSV path.
++ */
++inline void Write(const std::string& path)
++{
++    std::ofstream out(path);
++    NS_ABORT_MSG_IF(!out, "Cannot open application flow results: " << path);
++    out << "TraceIndex,FlowID,Src,Dst,DestPort,ExpectedBytes,ReceivedBytes,Complete,"
++           "StartTime(s),CompletionTime(s),FCT(s)\n";
++    out << std::setprecision(17);
++    std::size_t complete = 0;
++    for (const auto& record : records)
++    {
++        const bool done = record.received == record.expected;
++        complete += done;
++        out << record.index << ',' << record.id << ',' << record.source << ','
++            << record.destination << ',' << record.port << ',' << record.expected << ','
++            << record.received << ',' << done << ',' << record.start << ',';
++        if (done)
++        {
++            out << record.completion << ',' << record.completion - record.start;
++        }
++        else
++        {
++            out << ',';
++        }
++        out << '\n';
++    }
++    std::cout << "Application flows complete: " << complete << '/' << records.size()
++              << "; payload results: " << path << '\n';
++}
++} // namespace trace_delivery
++#endif

@@ -1,0 +1,33 @@
+NS3_ENABLED_MODULES == ['ns3-zigbee', 'ns3-wifi', 'ns3-virtual-net-device', 'ns3-uan', 'ns3-traffic-control', 'ns3-topology-read', 'ns3-tap-bridge', 'ns3-stats', 'ns3-spectrum', 'ns3-sixlowpan', 'ns3-rtt-routing-test', 'ns3-rtt-routing', 'ns3-propagation', 'ns3-point-to-point-layout', 'ns3-point-to-point', 'ns3-olsr', 'ns3-nix-vector-routing', 'ns3-network', 'ns3-netanim', 'ns3-mobility', 'ns3-mesh', 'ns3-lte', 'ns3-lr-wpan', 'ns3-internet-apps', 'ns3-internet', 'ns3-flow-monitor', 'ns3-fd-net-device', 'ns3-energy', 'ns3-dsr', 'ns3-dsdv', 'ns3-csma-layout', 'ns3-csma', 'ns3-core', 'ns3-conga-routing-test', 'ns3-conga-routing', 'ns3-config-store', 'ns3-buildings', 'ns3-bridge', 'ns3-applications', 'ns3-aodv', 'ns3-antenna']
+NS3_ENABLED_CONTRIBUTED_MODULES == []
+NS3_MODULE_PATH == ['/home/hsd/.codex/packages/standalone/releases/0.154.0-x86_64-unknown-linux-musl/codex-path', '/home/hsd/.local/bin', '/home/hsd/.codex/tmp/arg0/codex-arg0rK6Uxi', '/home/hsd/.codex/packages/standalone/releases/0.154.0-x86_64-unknown-linux-musl/codex-path', '/home/hsd/.local/bin', '/home/hsd/anaconda3/condabin', '/usr/local/sbin', '/usr/local/bin', '/usr/sbin', '/usr/bin', '/sbin', '/bin', '/usr/games', '/usr/local/games', '/snap/bin', '/snap/bin', '/home/hsd/workspace/netanim/build/bin', '/home/hsd/workspace/netanim/build/bin', '/media/hsd/Storage/ns-3.48/build', '/media/hsd/Storage/ns-3.48/build/lib']
+ENABLE_EXAMPLES == True
+ENABLE_TESTS == True
+EXAMPLE_DIRECTORIES == ['wireless', 'udp-client-server', 'udp', 'tutorial', 'traffic-control', 'tcp', 'stats', 'socket', 'routing', 'realtime', 'naming', 'matrix-topology', 'ipv6', 'error-model', 'energy', 'channel-models']
+ENABLE_PYTHON_BINDINGS == False
+NSCLICK == False
+ENABLE_BRITE == False
+ENABLE_OPENFLOW == False
+APPNAME == ns
+BUILD_PROFILE == debug
+VERSION == 3.48
+PYTHON == ['/usr/bin/python3']
+VALGRIND_FOUND == False
+os.environ["PYTHONPATH"] == /media/hsd/Storage/ns-3.48/build/bindings/python
+os.environ["LD_LIBRARY_PATH"] == :/home/hsd/.codex/packages/standalone/releases/0.154.0-x86_64-unknown-linux-musl/codex-path:/home/hsd/.local/bin:/home/hsd/.codex/tmp/arg0/codex-arg0rK6Uxi:/home/hsd/.codex/packages/standalone/releases/0.154.0-x86_64-unknown-linux-musl/codex-path:/home/hsd/.local/bin:/home/hsd/anaconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/hsd/workspace/netanim/build/bin:/home/hsd/workspace/netanim/build/bin:/media/hsd/Storage/ns-3.48/build:/media/hsd/Storage/ns-3.48/build/lib
+Synchronously execute "/media/hsd/Storage/ns-3.48/build/utils/ns3.48-test-runner-debug" --print-test-name-list
+Return code =  0
+stderr =  
+Queue rtt-routing
+Launch utils/ns3.48-test-runner-debug --test-name=rtt-routing --stop-on-failure --fullness=QUICK
+Synchronously execute "/media/hsd/Storage/ns-3.48/build/utils/ns3.48-test-runner-debug" --test-name=rtt-routing --stop-on-failure --fullness=QUICK --xml --tempdir=testpy-output/2026-09-15-05-04-34-CUT --out=testpy-output/2026-09-15-05-04-34-CUT/rtt-routing.xml
+Return code =  0
+stderr =  
+returncode = 0
+---------- begin standard out ----------
+
+---------- begin standard err ----------
+
+---------- end standard err ----------
+[1/1] [32mPASS[0m: TestSuite rtt-routing
+1 of 1 tests passed (1 passed, 0 skipped, 0 failed, 0 crashed, 0 valgrind errors)

@@ -1,0 +1,36 @@
+{
+  "run": 14,
+  "flows": 92,
+  "returncode": 0,
+  "overruns": [
+    {
+      "TraceIndex": "737",
+      "FlowID": "flow_5786",
+      "Src": "0",
+      "Dst": "4",
+      "DestPort": "10737",
+      "ExpectedBytes": "25",
+      "ReceivedBytes": "50",
+      "Complete": "0",
+      "StartTime(s)": "0.58669946026893105",
+      "CompletionTime(s)": "",
+      "FCT(s)": ""
+    }
+  ],
+  "command": [
+    "/media/hsd/Storage/ns-3.48/build/scratch/ns3.48-Conga_ECMP-debug",
+    "--runMode=Conga",
+    "--serverCount=4",
+    "--spineCount=2",
+    "--leafCount=2",
+    "--spineLeafCapacity=0.1",
+    "--leafServerCapacity=0.1",
+    "--asymCapacity2=true",
+    "--ns3::TcpSocketBase::Sack=false",
+    "--RngSeed=1",
+    "--RngRun=1",
+    "--fixedEndTime=9.2801802285712611",
+    "--inputFile=/media/hsd/Storage/ns-3.48/investigation/minimize/search/run-014.csv",
+    "--outputFile=/media/hsd/Storage/ns-3.48/investigation/minimize/search/run-014-result.csv"
+  ]
+}
