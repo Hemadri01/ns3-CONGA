@@ -138,6 +138,15 @@ trace is a CSV with the columns `index,flow_id,sn,dn,flow_size,event_time`.
 The generator also writes a manifest with workload-generation parameters.
 These are generated artifacts; they do not need to be committed.
 
+The generator scripts use four servers per leaf by default. The experiment
+drivers' built-in default is two servers per leaf, so a directly launched
+driver must be given `--serverCount=4` to match these traces. The batch scripts
+already pass four. Keep the topology and link capacities used to generate a
+trace consistent with those passed to the driver; for the defaults here that
+means two leaves, two spines, one parallel link per leaf-spine pair, and
+10 Gbit/s spine-leaf and server-leaf links. The trace manifest records the
+generation settings.
+
 To generate the longer-window 10 Gbit/s traces instead:
 
 ```bash
@@ -199,6 +208,12 @@ For example:
 ```bash
 ./ns3 run "scratch/Conga_ECMP \
   --runMode=Conga \
+  --serverCount=4 \
+  --spineCount=2 \
+  --leafCount=2 \
+  --linkCount=1 \
+  --spineLeafCapacity=10 \
+  --leafServerCapacity=10 \
   --inputFile=cdf_traffic_10gbps_5s/ENT_load_1.csv \
   --outputFile=conga_example.csv"
 ```
@@ -209,6 +224,12 @@ To run weighted RTT routing:
 ```bash
 ./ns3 run "scratch/rtt_1 \
   --runMode=WEIGHTED_ECMP \
+  --serverCount=4 \
+  --spineCount=2 \
+  --leafCount=2 \
+  --linkCount=1 \
+  --spineLeafCapacity=10 \
+  --leafServerCapacity=10 \
   --inputFile=cdf_traffic_10gbps_5s/ENT_load_1.csv \
   --outputFile=rtt_example.csv"
 ```
